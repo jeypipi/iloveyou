@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Screens */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Heading */
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: white;
+  text-shadow: 2px 2px 10px #ff4b5c;
+}
+
+/* Photo */
+.photo-container img {
+  width: 200px;
+  height: 200px;
+  max-width: 70vw;
+  max-height: 70vw;
+  border-radius: 50%;
+  border: 5px solid white;
+  object-fit: cover;
+  margin: 20px 0;
+}
+
+/* Buttons */
+.button-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#yes {
+  background: #ff4b5c;
+  color: white;
+}
+
+#no {
+  background: #ffcccb;
+  color: darkred;
+}
+
+#loveMessage {
+  margin-top: 15px;
+  font-size: 1.4rem;
+  color: white;
+  text-shadow: 2px 2px 8px #ff4b5c;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120px); opacity: 0; }
+}
